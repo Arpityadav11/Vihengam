@@ -1,0 +1,14 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.env.*
+staticfiles/
+*.log
+.DS_Store
+Thumbs.db
+
+# Note: db.sqlite3, ITI.xlsx, JIT1.xlsx, and JITM1.xlsx are intentionally
+# tracked so the clan database and source spreadsheets deploy to Vercel.

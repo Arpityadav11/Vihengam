@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "vihengam/wsgi.py",
+      "use": "@vercel/python",
+      "config": {
+        "includeFiles": [
+          "db.sqlite3",
+          "ITI.xlsx",
+          "JIT1.xlsx",
+          "JITM1.xlsx",
+          "clans/**",
+          "vihengam/**"
+        ]
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "vihengam/wsgi.py"
+    }
+  ]
+}
