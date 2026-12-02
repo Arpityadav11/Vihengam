@@ -48,6 +48,7 @@ class ClanLookupTests(TestCase):
             self.assertEqual(response.status_code, 200)
             self.assertContains(response, 'Wild Bunch')
             self.assertContains(response, 'Aadarsh Billore')
+            self.assertContains(response, '/clan-images/wild-bunch.jpg')
             self.assertNotContains(response, 'Invalid enrollment number')
 
     def test_invalid_enrollment_shows_error_message(self):
@@ -61,7 +62,18 @@ class ClanLookupTests(TestCase):
         ok_resp = self.client.get(reverse('clans:api_lookup'), {'enrollment_no': '0805cs211001'})
         self.assertEqual(ok_resp.status_code, 200)
         self.assertEqual(ok_resp.json()['clan']['name'], 'Wild Bunch')
+        self.assertEqual(ok_resp.json()['clan']['image_url'], '/clan-images/wild-bunch.jpg')
 
         bad_resp = self.client.get(reverse('clans:api_lookup'), {'enrollment_no': 'DOESNOTEXIST'})
         self.assertEqual(bad_resp.status_code, 404)
         self.assertIn('Invalid enrollment number', bad_resp.json()['error'])
+
+    def test_clan_images_served_and_unknown_returns_404(self):
+        for slug in ('wild-bunch', 'black-panther', 'storm-wolves', 'the-rebels'):
+            resp = self.client.get(reverse('clans:clan_image', args=[slug]))
+            self.assertEqual(resp.status_code, 200)
+            self.assertEqual(resp['Content-Type'], 'image/jpeg')
+            resp.close()
+
+        bad_img = self.client.get(reverse('clans:clan_image', args=['unknown-clan']))
+        self.assertEqual(bad_img.status_code, 404)
