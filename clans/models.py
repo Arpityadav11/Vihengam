@@ -8,6 +8,7 @@ class Clan(models.Model):
     slug = models.SlugField(max_length=100, unique=True)
     tagline = models.CharField(max_length=200, blank=True)
     accent_color = models.CharField(max_length=20, default='#6366f1')
+    whatsapp_link = models.URLField(max_length=300, blank=True)
 
     class Meta:
         ordering = ['id']

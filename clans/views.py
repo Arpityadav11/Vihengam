@@ -90,6 +90,7 @@ def api_lookup(request):
                 'tagline': student.clan.tagline,
                 'accent_color': student.clan.accent_color,
                 'image_url': reverse('clans:clan_image', args=[student.clan.slug]),
+                'whatsapp_link': student.clan.whatsapp_link,
             },
         }
     )

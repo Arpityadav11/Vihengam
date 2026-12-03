@@ -334,6 +334,61 @@
       word-break: break-word;
     }
 
+    .whatsapp-cta {
+      margin-top: 1.15rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .whatsapp-hint {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.8rem 1.35rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 22px -6px rgba(37, 211, 102, 0.55);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .whatsapp-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .whatsapp-btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 640px) {
+      .whatsapp-cta {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+
+      .whatsapp-btn {
+        width: 100%;
+      }
+    }
+
     /* Four clans overview strip */
     .clans-section {
       display: flex;
@@ -539,6 +594,23 @@
               <div class="detail-value">{{ student.course_or_branch|default:"—" }}</div>
             </div>
           </div>
+
+          {% if student.clan.whatsapp_link %}
+            <div class="whatsapp-cta">
+              <div class="whatsapp-hint">Connect with your clan members on WhatsApp:</div>
+              <a
+                href="{{ student.clan.whatsapp_link }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="whatsapp-btn"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.77-.36h.55c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.16.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.75 1.24 1.61 2 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+                </svg>
+                Join {{ student.clan.name }} WhatsApp Group
+              </a>
+            </div>
+          {% endif %}
         </div>
       {% endif %}
     </section>

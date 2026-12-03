@@ -14,24 +14,28 @@ CLAN_DEFINITIONS = [
         'slug': 'wild-bunch',
         'tagline': 'Untamed energy, bold spirit, unstoppable together.',
         'accent_color': '#f59e0b',
+        'whatsapp_link': 'https://chat.whatsapp.com/JryAAgg2JOpAvKHRB3e3Bk?s=sw&p=a&iam=2',
     },
     {
         'name': 'Black Panther',
         'slug': 'black-panther',
         'tagline': 'Silent precision, fearless focus, unbreakable pride.',
         'accent_color': '#a855f7',
+        'whatsapp_link': 'https://chat.whatsapp.com/DqSrGLl0LUb43V70ljG4uI?s=sw&p=a&iam=2',
     },
     {
         'name': 'Storm Wolves',
         'slug': 'storm-wolves',
         'tagline': 'Driven by thunder, united as a pack.',
         'accent_color': '#06b6d4',
+        'whatsapp_link': 'https://chat.whatsapp.com/CpqExKLsMxpLefD1LAsqhN?s=sw&p=a&iam=2',
     },
     {
         'name': 'The Rebels',
         'slug': 'the-rebels',
         'tagline': 'Break the limits, lead the charge.',
         'accent_color': '#ef4444',
+        'whatsapp_link': 'https://chat.whatsapp.com/ErdceuvW2Fv7RewVFqzfxV?s=sw&p=a&iam=2',
     },
 ]
 
@@ -180,6 +184,7 @@ class Command(BaseCommand):
                         'name': clan_def['name'],
                         'tagline': clan_def['tagline'],
                         'accent_color': clan_def['accent_color'],
+                        'whatsapp_link': clan_def['whatsapp_link'],
                     },
                 )
                 clans.append(clan)

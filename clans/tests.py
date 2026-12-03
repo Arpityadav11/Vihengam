@@ -12,12 +12,14 @@ class ClanLookupTests(TestCase):
             slug='wild-bunch',
             tagline='Untamed energy',
             accent_color='#f59e0b',
+            whatsapp_link='https://chat.whatsapp.com/JryAAgg2JOpAvKHRB3e3Bk?s=sw&p=a&iam=2',
         )
         cls.panther = Clan.objects.create(
             name='Black Panther',
             slug='black-panther',
             tagline='Fearless focus',
             accent_color='#a855f7',
+            whatsapp_link='https://chat.whatsapp.com/DqSrGLl0LUb43V70ljG4uI?s=sw&p=a&iam=2',
         )
         cls.student_jit = Student.objects.create(
             student_name='Aadarsh Billore',
@@ -49,6 +51,8 @@ class ClanLookupTests(TestCase):
             self.assertContains(response, 'Wild Bunch')
             self.assertContains(response, 'Aadarsh Billore')
             self.assertContains(response, '/clan-images/wild-bunch.jpg')
+            self.assertContains(response, 'https://chat.whatsapp.com/JryAAgg2JOpAvKHRB3e3Bk?s=sw&amp;p=a&amp;iam=2')
+            self.assertContains(response, 'Join Wild Bunch WhatsApp Group')
             self.assertNotContains(response, 'Invalid enrollment number')
 
     def test_invalid_enrollment_shows_error_message(self):
@@ -63,6 +67,10 @@ class ClanLookupTests(TestCase):
         self.assertEqual(ok_resp.status_code, 200)
         self.assertEqual(ok_resp.json()['clan']['name'], 'Wild Bunch')
         self.assertEqual(ok_resp.json()['clan']['image_url'], '/clan-images/wild-bunch.jpg')
+        self.assertEqual(
+            ok_resp.json()['clan']['whatsapp_link'],
+            'https://chat.whatsapp.com/JryAAgg2JOpAvKHRB3e3Bk?s=sw&p=a&iam=2',
+        )
 
         bad_resp = self.client.get(reverse('clans:api_lookup'), {'enrollment_no': 'DOESNOTEXIST'})
         self.assertEqual(bad_resp.status_code, 404)

@@ -5,7 +5,7 @@ from .models import Clan, Student
 
 @admin.register(Clan)
 class ClanAdmin(admin.ModelAdmin):
-    list_display = ('name', 'slug', 'accent_color', 'member_count')
+    list_display = ('name', 'slug', 'accent_color', 'whatsapp_link', 'member_count')
     search_fields = ('name',)
 
     @admin.display(description='Members')
