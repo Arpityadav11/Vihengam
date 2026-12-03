@@ -34,12 +34,20 @@ DEBUG = os.environ.get('DEBUG', 'False' if IS_VERCEL else 'True').lower() in (
     'yes',
 )
 
-ALLOWED_HOSTS = ['.vercel.app', 'localhost', '127.0.0.1']
+ALLOWED_HOSTS = [
+    '.vercel.app',
+    '.pythonanywhere.com',
+    'localhost',
+    '127.0.0.1',
+]
 _extra_hosts = os.environ.get('ALLOWED_HOSTS', '')
 if _extra_hosts:
     ALLOWED_HOSTS.extend([h.strip() for h in _extra_hosts.split(',') if h.strip()])
 
-CSRF_TRUSTED_ORIGINS = ['https://*.vercel.app']
+CSRF_TRUSTED_ORIGINS = [
+    'https://*.vercel.app',
+    'https://*.pythonanywhere.com',
+]
 
 
 # Application definition
