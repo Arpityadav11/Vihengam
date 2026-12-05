@@ -1,3 +1,4 @@
+from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
 
@@ -85,3 +86,18 @@ class ClanLookupTests(TestCase):
 
         bad_img = self.client.get(reverse('clans:clan_image', args=['unknown-clan']))
         self.assertEqual(bad_img.status_code, 404)
+
+    def test_add_extra_students_preserves_existing_and_is_idempotent(self):
+        Clan.objects.create(name='Storm Wolves', slug='storm-wolves', accent_color='#06b6d4')
+        Clan.objects.create(name='The Rebels', slug='the-rebels', accent_color='#ef4444')
+        existing_clan_id = self.student_jit.clan_id
+
+        call_command('add_extra_students', seed=42)
+        self.student_jit.refresh_from_db()
+        self.assertEqual(self.student_jit.clan_id, existing_clan_id)
+        count_after_first = Student.objects.count()
+        self.assertEqual(count_after_first, 2 + 267)
+
+        # Running again must not duplicate or change any assignments
+        call_command('add_extra_students', seed=99)
+        self.assertEqual(Student.objects.count(), count_after_first)
